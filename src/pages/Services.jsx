@@ -14,7 +14,7 @@ export default function Services() {
     <>
       <SEO
         title="Dịch Vụ Sửa Chữa Ô Tô Tại Cầu Giấy"
-        description="Danh sách dịch vụ sửa chữa, bảo dưỡng, detailing và cứu hộ ô tô tại Gara Ô Tô Hùng Dũng, quận Cầu Giấy, Hà Nội. Báo giá minh bạch, phụ tùng chính hãng."
+        description="Danh sách dịch vụ sửa chữa, bảo dưỡng, detailing và cứu hộ ô tô tại Gara Ô Tô Anh Dũng, quận Cầu Giấy, Hà Nội. Báo giá minh bạch, phụ tùng chính hãng."
         canonicalPath="/dich-vu"
       />
 
@@ -30,7 +30,7 @@ export default function Services() {
           </h1>
 
           <p className="body-text text-lg mt-4 max-w-2xl">
-            Gara Ô Tô Hùng Dũng cung cấp đầy đủ các hạng mục từ bảo dưỡng định kỳ, sửa
+            Gara Ô Tô Anh Dũng cung cấp đầy đủ các hạng mục từ bảo dưỡng định kỳ, sửa
             chữa gầm máy - động cơ - hộp số, sơn gò hàn, điện &amp; điều hòa, detailing
             cho tới cứu hộ khẩn cấp 24/7. Báo giá minh bạch trước khi thực hiện, không
             tự ý phát sinh chi phí.

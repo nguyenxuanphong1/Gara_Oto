@@ -49,7 +49,7 @@ export default function ServiceDetail() {
         <Breadcrumb items={[{ label: 'Dịch vụ', path: '/dich-vu' }, { label: 'Không tìm thấy' }]} />
         <EmptyState
           title="Không tìm thấy dịch vụ này"
-          description="Dịch vụ bạn tìm có thể đã được đổi tên hoặc không còn tồn tại. Xem toàn bộ dịch vụ hiện có của Gara Hùng Dũng."
+          description="Dịch vụ bạn tìm có thể đã được đổi tên hoặc không còn tồn tại. Xem toàn bộ dịch vụ hiện có của Gara Anh Dũng."
           actionLabel="Xem tất cả dịch vụ"
           actionTo="/dich-vu"
         />
@@ -196,7 +196,7 @@ export default function ServiceDetail() {
       {/* Lợi ích */}
       <section className="section pt-0">
         <div className="container-custom">
-          <h2 className="heading-2 mb-8">Lợi ích khi sử dụng dịch vụ tại Gara Hùng Dũng</h2>
+          <h2 className="heading-2 mb-8">Lợi ích khi sử dụng dịch vụ tại Gara Anh Dũng</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {uspList.map((usp) => (
               <li key={usp.id} className="card flex items-center gap-3">

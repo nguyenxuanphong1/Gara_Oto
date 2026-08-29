@@ -20,7 +20,7 @@ export default function Hero() {
   return (
     <section
       className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/80 pt-12 pb-20 lg:pt-24 lg:pb-32 border-b border-slate-200/80 select-none"
-      aria-label="Giới thiệu Gara Ô Tô Minh Trí"
+      aria-label="Giới thiệu Gara Ô Tô Anh Dũng"
     >
       {/* =========================================================================
           1. HIGH-END AMBIENT LIGHTING & DYNAMIC MESH BACKGROUND

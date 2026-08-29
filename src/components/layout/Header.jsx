@@ -4,7 +4,7 @@ import { Menu, X, Phone, Wrench, Calendar, MapPin, Clock, ShieldCheck, ChevronRi
 
 const PHONE_DISPLAY = '0987.654.321'
 const PHONE_HREF = 'tel:0987654321'
-const ADDRESS_SHORT = '123 Bắc Ninh, Hà Nội'
+const ADDRESS_SHORT = '123 Yên Phong, Bắc Ninh'
 const WORKING_HOURS = 'T2 - CN: 07:30 - 18:00'
 
 const NAV_LINKS = [
@@ -133,7 +133,7 @@ export default function Header() {
               to="/"
               end
               className="flex items-center gap-3 group"
-              aria-label="Gara Ô Tô Hùng Dũng"
+              aria-label="Gara Ô Tô Anh Dũng"
             >
               <div className="relative">
                 <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 opacity-60 blur group-hover:opacity-100 transition duration-300" />
@@ -144,7 +144,7 @@ export default function Header() {
 
               <div className="flex flex-col">
                 <span className="font-display font-black text-lg lg:text-xl text-slate-900 tracking-tight leading-none group-hover:text-red-600 transition-colors">
-                  GARA HÙNG DŨNG
+                  GARA Anh Dũng
                 </span>
                 <span className="text-[10px] lg:text-[11px] text-slate-500 font-extrabold tracking-widest uppercase mt-1">
                   Chuẩn Kỹ Thuật OEM
@@ -245,7 +245,7 @@ export default function Header() {
               </div>
               <div className="flex flex-col">
                 <span className="font-extrabold text-slate-900 tracking-tight text-base leading-none">
-                  GARA HÙNG DŨNG
+                  GARA Anh Dũng
                 </span>
                 <span className="text-[10px] text-slate-400 font-extrabold tracking-wider uppercase mt-1">
                   Menu Hệ Thống

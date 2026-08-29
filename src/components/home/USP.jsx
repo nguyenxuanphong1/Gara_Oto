@@ -42,7 +42,7 @@ export default function USP() {
       <div className="container-custom relative z-10">
         <SectionTitle
           eyebrow="Cam kết chất lượng"
-          title="Vì sao 5.000+ chủ xe tin tưởng Gara Hùng Dũng"
+          title="Vì sao 5.000+ chủ xe tin tưởng Gara Anh Dũng"
           align="center"
         />
 
