@@ -4,7 +4,7 @@ import { Menu, X, Phone, Wrench, Calendar, MapPin, Clock, ShieldCheck } from 'lu
 
 const PHONE_DISPLAY = '0987.654.321'
 const PHONE_HREF = 'tel:0987654321'
-const ADDRESS_SHORT = '123 Đường Cầu Giấy, Hà Nội'
+const ADDRESS_SHORT = '123 Bắc Ninh, Hà Nội'
 const WORKING_HOURS = 'T2 - CN: 07:30 - 18:00'
 
 const NAV_LINKS = [
