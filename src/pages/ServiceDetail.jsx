@@ -7,6 +7,11 @@ import {
   CheckCircle2,
   ArrowRight,
   ImageOff,
+  ShieldCheck,
+  ClipboardCheck,
+  BadgeCheck,
+  Wrench,
+  Gauge,
 } from 'lucide-react'
 import SEO from '../seo/SEO.jsx'
 import { buildServiceSchema, buildBreadcrumbSchema } from '../seo/schema.js'
@@ -21,7 +26,17 @@ import { BUSINESS } from '../data/business.js'
 
 const HOTLINE_HREF = `tel:${BUSINESS.phone}`
 
-// Dấu hiệu tổng quát, mang tính tham khảo — KHÔNG phải chẩn đoán kỹ thuật riêng cho từng dịch vụ.
+// Map icon string từ uspList sang component Lucide
+const USP_ICON_MAP = {
+  ClipboardCheck,
+  ShieldCheck,
+  BadgeCheck,
+  CalendarCheck,
+  Wrench,
+  Gauge,
+}
+
+// Dấu hiệu tổng quát mang tính tham khảo
 const COMMON_WARNING_SIGNS = [
   'Đèn cảnh báo trên táp-lô sáng bất thường',
   'Xe phát ra tiếng kêu lạ khi vận hành',
@@ -29,7 +44,7 @@ const COMMON_WARNING_SIGNS = [
   'Hiệu suất vận hành giảm rõ rệt so với bình thường',
 ]
 
-// Quy trình chung, dựa trên USP đã cung cấp (báo giá minh bạch, máy chẩn đoán, bảo hành).
+// Quy trình dịch vụ
 const PROCESS_STEPS = [
   'Tiếp nhận & lắng nghe mô tả tình trạng xe',
   'Chẩn đoán bằng máy chuyên dụng',
@@ -58,7 +73,7 @@ export default function ServiceDetail() {
   }
 
   const isRescue = service.slug === RESCUE_SERVICE_SLUG
-  const Icon = SERVICE_ICON_MAP[service.icon]
+  const Icon = SERVICE_ICON_MAP[service.icon] || ShieldCheck
   const relatedServices = services.filter((s) => s.slug !== service.slug).slice(0, 3)
 
   const jsonLd = [
@@ -81,7 +96,7 @@ export default function ServiceDetail() {
 
       <Breadcrumb items={[{ label: 'Dịch vụ', path: '/dich-vu' }, { label: service.title }]} />
 
-      {/* Hero: content + visual */}
+      {/* Hero Section */}
       <section className="pb-8 lg:pb-12">
         <div className="container-custom grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
@@ -119,7 +134,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* Emergency banner — chỉ cho Cứu hộ 24/7, nổi bật CTA gọi điện */}
+      {/* Emergency banner cho Cứu hộ 24/7 */}
       {isRescue && (
         <section className="pb-8 lg:pb-12">
           <div className="container-custom">
@@ -149,7 +164,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {/* Nội dung dịch vụ */}
+      {/* Nội dung chi tiết dịch vụ */}
       <section className="section pt-0">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Chi tiết dịch vụ</h2>
@@ -166,58 +181,65 @@ export default function ServiceDetail() {
             trạng xe, vui lòng mang xe đến kiểm tra bằng máy chẩn đoán chuyên dụng.
           </p>
           <ul className="grid sm:grid-cols-2 gap-3">
-            {COMMON_WARNING_SIGNS.map((sign) => (
-              <li key={sign} className="card flex items-start gap-3 py-4">
+            {COMMON_WARNING_SIGNS.map((sign, idx) => (
+              <li key={idx} className="card flex items-start gap-3 py-4">
                 <AlertTriangle className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="text-sm text-white">{sign}</span>
+                <span className="text-sm text-dark">{sign}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Quy trình */}
+      {/* Quy trình thực hiện */}
       <section className="section pt-0 bg-dark-surface/40">
         <div className="container-custom">
           <h2 className="heading-2 mb-8">Quy trình thực hiện</h2>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6">
             {PROCESS_STEPS.map((step, index) => (
-              <li key={step} className="card">
+              <li key={index} className="card">
                 <span className="font-display text-3xl font-bold text-primary">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <p className="text-sm font-semibold text-white mt-2 leading-snug">{step}</p>
+                <p className="text-sm font-semibold text-dark mt-2 leading-snug">{step}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Lợi ích */}
+      {/* Lợi ích khi sử dụng dịch vụ */}
       <section className="section pt-0">
         <div className="container-custom">
           <h2 className="heading-2 mb-8">Lợi ích khi sử dụng dịch vụ tại Gara Anh Dũng</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {uspList.map((usp) => (
-              <li key={usp.id} className="card flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                <span className="text-sm font-semibold text-white">{usp.title}</span>
-              </li>
-            ))}
+            {uspList.map((usp) => {
+              const UspIcon = USP_ICON_MAP[usp.icon] || CheckCircle2
+              return (
+                <li key={usp.id} className="card flex items-center gap-3 py-4">
+                  <span className="flex items-center justify-center w-9 h-9 rounded-md bg-dark border border-dark-border shrink-0">
+                    <UspIcon className="w-5 h-5 text-primary" aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-semibold text-dark">
+                    {usp.title}
+                  </span>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </section>
 
-      {/* Related services */}
+      {/* Dịch vụ liên quan */}
       <section className="section pt-0">
         <div className="container-custom">
           <h2 className="heading-2 mb-8">Dịch vụ liên quan</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
             {relatedServices.map((rs) => {
-              const RelatedIcon = SERVICE_ICON_MAP[rs.icon]
+              const RelatedIcon = SERVICE_ICON_MAP[rs.icon] || ShieldCheck
               return (
                 <li
-                  key={rs.id}
+                  key={rs.slug}
                   className="group card flex flex-col transition-colors hover:border-primary/60"
                 >
                   <span className="flex items-center justify-center w-11 h-11 rounded-md bg-dark border border-dark-border shrink-0">
@@ -243,7 +265,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* CTA cuối trang: Gọi điện + Đặt lịch */}
+      {/* CTA cuối trang */}
       <section className="section pt-0">
         <div className="container-custom">
           <div className="card flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">

@@ -147,3 +147,14 @@
     scroll-behavior: auto !important;
   }
 }
+
+@layer base {
+  body {
+    @apply select-none; /* Chống bôi đen toàn trang */
+  }
+
+  /* Trường hợp vẫn muốn cho phép người dùng bôi đen copy nội dung bài viết/chi tiết dịch vụ */
+  .selectable-text {
+    @apply select-text;
+  }
+}
