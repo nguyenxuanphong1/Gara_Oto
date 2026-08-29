@@ -9,17 +9,11 @@ const PHONE_DISPLAY = '0987.654.321'
 const PHONE_HREF = 'tel:0987654321'
 
 // TODO: Thay bằng link Zalo thật của Gara
-const ZALO_HREF = '[ZALO_URL]'
+const ZALO_HREF = 'https://zalo.me/0987654321'
 
 /**
  * Thanh CTA cố định ở đáy màn hình.
- *
  * Chỉ hiển thị trên mobile (< lg).
- *
- * 3 hành động chính:
- * - Gọi ngay
- * - Zalo
- * - Đặt lịch
  */
 export default function MobileCTA() {
   return (
@@ -31,13 +25,15 @@ export default function MobileCTA() {
         inset-x-0
         bottom-0
         z-40
-        bg-dark-surface
+        bg-white/90
+        backdrop-blur-xl
         border-t
-        border-dark-border
+        border-slate-200/90
+        shadow-[0_-8px_30px_rgba(15,23,42,0.08)]
         pb-[env(safe-area-inset-bottom)]
       "
     >
-      <div className="grid grid-cols-3 divide-x divide-dark-border">
+      <div className="grid grid-cols-3 divide-x divide-slate-200/80">
 
         {/* ================================
             GỌI NGAY
@@ -50,25 +46,29 @@ export default function MobileCTA() {
             items-center
             justify-center
             gap-1
-            min-h-[64px]
+            min-h-[60px]
             py-2
-            text-white
-            transition-colors
-            hover:bg-dark
-            active:bg-dark
+            text-slate-800
+            transition-all
+            duration-200
+            hover:text-red-600
+            active:bg-slate-100/80
             focus-visible:outline-none
             focus-visible:ring-2
-            focus-visible:ring-primary
+            focus-visible:ring-red-500
             focus-visible:ring-inset
+            group
           "
           aria-label={`Gọi ngay số ${PHONE_DISPLAY}`}
         >
-          <Phone
-            className="w-5 h-5 text-primary"
-            aria-hidden="true"
-          />
+          <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors duration-200">
+            <Phone
+              className="w-4 h-4 animate-pulse"
+              aria-hidden="true"
+            />
+          </div>
 
-          <span className="text-xs font-semibold uppercase tracking-wide">
+          <span className="text-[11px] font-extrabold uppercase tracking-wide text-slate-700 group-hover:text-red-600">
             Gọi ngay
           </span>
         </a>
@@ -86,25 +86,29 @@ export default function MobileCTA() {
             items-center
             justify-center
             gap-1
-            min-h-[64px]
+            min-h-[60px]
             py-2
-            text-white
-            transition-colors
-            hover:bg-dark
-            active:bg-dark
+            text-slate-800
+            transition-all
+            duration-200
+            hover:text-blue-600
+            active:bg-slate-100/80
             focus-visible:outline-none
             focus-visible:ring-2
-            focus-visible:ring-primary
+            focus-visible:ring-blue-500
             focus-visible:ring-inset
+            group
           "
           aria-label="Liên hệ qua Zalo"
         >
-          <MessageCircle
-            className="w-5 h-5 text-primary"
-            aria-hidden="true"
-          />
+          <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200">
+            <MessageCircle
+              className="w-4 h-4"
+              aria-hidden="true"
+            />
+          </div>
 
-          <span className="text-xs font-semibold uppercase tracking-wide">
+          <span className="text-[11px] font-extrabold uppercase tracking-wide text-slate-700 group-hover:text-blue-600">
             Zalo
           </span>
         </a>
@@ -120,26 +124,29 @@ export default function MobileCTA() {
             items-center
             justify-center
             gap-1
-            min-h-[64px]
+            min-h-[60px]
             py-2
-            bg-primary
+            bg-gradient-to-r
+            from-red-600
+            to-orange-500
             text-white
-            transition-colors
-            hover:bg-primary-dark
-            active:bg-primary-dark
+            transition-all
+            duration-200
+            active:scale-95
             focus-visible:outline-none
             focus-visible:ring-2
-            focus-visible:ring-white
+            focus-visible:ring-orange-400
             focus-visible:ring-inset
+            shadow-inner
           "
           aria-label="Đặt lịch sửa chữa"
         >
           <CalendarCheck
-            className="w-5 h-5"
+            className="w-5 h-5 text-white"
             aria-hidden="true"
           />
 
-          <span className="text-xs font-semibold uppercase tracking-wide">
+          <span className="text-[11px] font-extrabold uppercase tracking-wide text-white">
             Đặt lịch
           </span>
         </Link>
@@ -148,4 +155,3 @@ export default function MobileCTA() {
     </nav>
   )
 }
-
